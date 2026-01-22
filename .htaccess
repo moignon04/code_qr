@@ -1,0 +1,22 @@
+# Configuration Apache pour Flask/Python
+# Ce fichier peut être nécessaire selon la configuration d'amen.fr
+
+# Activer le moteur de réécriture
+RewriteEngine On
+
+# Rediriger toutes les requêtes vers wsgi.py (si mod_wsgi est configuré)
+# Note: La configuration exacte dépend de la configuration d'amen.fr
+# Vous devrez peut-être adapter ces règles selon leurs instructions
+
+# Si le fichier ou le répertoire n'existe pas, rediriger vers l'application
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /wsgi.py/$1 [L]
+
+# Servir les fichiers statiques directement
+<IfModule mod_headers.c>
+    # Cache pour les fichiers statiques
+    <FilesMatch "\.(png|jpg|jpeg|gif|css|js|ico)$">
+        Header set Cache-Control "max-age=3600, public"
+    </FilesMatch>
+</IfModule>
